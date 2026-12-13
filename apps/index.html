@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Apps - Widgetloop Technologies</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #edf4fb;
+    }
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    nav { padding: 1rem 2rem; }
+    .logo { font-size: 1.5rem; font-weight: 600; color: #75bb75; text-decoration: none; }
+    main { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+    h1 { color: #75bb75; font-size: 2rem; margin-bottom: 1.5rem; }
+    .app-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .app-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    }
+    .app-card h2 { font-size: 1.2rem; margin-bottom: 0.5rem; color: #000; }
+    .app-card p { color: #555; margin-bottom: 1rem; }
+    .app-card a { color: #75bb75; font-weight: 600; text-decoration: none; margin-right: 1rem; }
+    .app-card a:hover { text-decoration: underline; }
+    footer { text-align: center; padding: 2rem 1rem; color: #777; font-size: 0.9rem; }
+    footer a { color: #75bb75; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav><a href="/" class="logo">Widgetloop</a></nav>
+  </header>
+
+  <main>
+    <h1>Our Apps</h1>
+    <div class="app-list">
+      <div class="app-card">
+        <h2>Financial Calculator</h2>
+        <p>Handy calculators for everyday money questions.</p>
+        <a href="/apps/financial-calculator/privacy/">Privacy Policy</a>
+        <a href="/apps/financial-calculator/terms/">Terms of Use</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 WidgetLoop Technologies &middot; <a href="mailto:support@widgetloop.com">support@widgetloop.com</a>
+  </footer>
+</body>
+</html>

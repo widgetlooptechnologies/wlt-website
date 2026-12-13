@@ -198,18 +198,53 @@
       background: #0056b3;
     }
 
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      color: #333;
+      padding: 0.25rem 0.5rem;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .nav-toggle:hover {
+      background: transparent;
+      color: #75bb75;
+    }
+
     @media (max-width: 768px) {
       .home {
         flex-direction: column;
       }
 
+      nav {
+        padding: 1rem;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .cta-button {
+        margin-left: auto;
+        margin-right: 0.75rem;
+      }
+
       nav ul {
         flex-direction: column;
+        gap: 0;
         background: white;
         position: absolute;
-        top: 60px;
-        right: 2rem;
+        top: 100%;
+        left: 0;
+        right: 0;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         display: none;
+      }
+
+      nav ul li a {
+        display: block;
+        padding: 0.75rem 1.5rem;
       }
 
       nav ul.open {
@@ -222,13 +257,14 @@
   <header>
     <nav>
       <div class="logo">Widgetloop</div>
-      <ul>
+      <ul id="nav-menu">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About Us</a></li>
         <!-- <li><a href="#portfolio">Portfolio</a></li> -->
         <li><a href="#contact">Contact Us</a></li>
       </ul>
       <a href="#contact" class="cta-button">Let's Talk</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-controls="nav-menu" aria-expanded="false">&#9776;</button>
     </nav>
   </header>
 
@@ -273,5 +309,20 @@
       <button type="submit">Send Message</button>
     </form> -->
   </section>
+
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    function setMenu(open) {
+      navMenu.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+    }
+
+    navToggle.addEventListener('click', () => setMenu(!navMenu.classList.contains('open')));
+    navMenu.addEventListener('click', (e) => {
+      if (e.target.closest('a')) setMenu(false);
+    });
+  </script>
 </body>
 </html>
